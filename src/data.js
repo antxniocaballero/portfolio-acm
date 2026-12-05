@@ -18,7 +18,7 @@ export const proyectos = [
     titulo: 'Proyecto Houston Ticket',
     descripcion:
       'Aplicación nativa para Android orientada a la gestión y seguimiento de incidencias técnica, esta permite crear tickets, asignar prioridades, comentar avances en tiempo real y mantener sincronizado el estado con base de datos',
-    imagen: '/public/Proyecto_IA.jpg',
+    imagen: '/Proyecto_IA.jpg',
     github: 'https://github.com/antxniocaballero/Proyecto_Houston_ticket',
   },
   {
@@ -26,7 +26,7 @@ export const proyectos = [
     titulo: 'Proyecto Gestor Salud ADRA',
     descripcion:
       'Aplicación móvil desarrollada en equipo para el control de tratamientos médicos y la adherencia terapéutica, incluye calendario de tomas, recordatorios y gestión compartida entre pacientes y cuidadores',
-    imagen: '/public/Proyecto_ADRA.jpg',
+    imagen: '/Proyecto_ADRA.jpg',
     github: 'https://github.com/antxniocaballero/Gestor_Salud_ADRA',
   },
   {
@@ -34,15 +34,15 @@ export const proyectos = [
     titulo: 'Proyecto GastroVote',
     descripcion:
       'Aplicación interactiva desarrollada en Java enfocada en la valoración y votación gastronómica, diseñada con una interfaz visual cuidada y lógica multimedia para gestionar participantes y resultados en tiempo real',
-    imagen: '/public/Proyecto_GastroVote.jpg',
+    imagen: '/Proyecto_GastroVote.jpg',
     github: 'https://github.com/antxniocaballero/Proyecto_GastroVote_ACM',
   },
   {
     id: 'erp',
     titulo: 'Proyecto MusicMurcia',
     descripcion:
-      'Sistema de escritorio para la gestión integral de inventario, ventas y catálogo de productos y ncluye interfaz personalizada, control de stock y conexión directa con base de datos relacional',
-    imagen: '/public/Proyecto_ERP.jpg',
+      'Sistema de escritorio para la gestión integral de inventario, ventas y catálogo de productos, incluye interfaz personalizada, control de stock y conexión directa con base de datos relacional',
+    imagen: '/Proyecto_ERP.jpg',
     github: 'https://github.com/antxniocaballero/ERP_ACM',
   },
 ]
