@@ -155,7 +155,7 @@ export default function Contacto() {
             Contacta conmigo en las siguientes redes
           </p>
           <p className="max-w-md text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-            También puedes seguir mi código, proyectos abiertos o escribirme directamente a través de mis perfiles profesionales.
+            También puedes seguir mi código, proyectos abiertos o escribirme directamente a través de mis perfiles profesionales...
           </p>
         </div>
 

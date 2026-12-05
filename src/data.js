@@ -97,14 +97,14 @@ export const sobreMi = {
       titulo: 'Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (2º DAM)',
       centro: 'IES Ingeniero de la Cierva, Murcia',
       estado: 'En curso',
-      descripcion: 'Desarrollo Android, Java, Python, bases de datos, sistemas ERP y diseño de interfaces.',
+      descripcion: 'Desarrollo Android, Java, Python, bases de datos, sistemas ERP y diseño de interfaces',
       icono: 'GraduationCap',
     },
     {
       titulo: 'Título de Bachillerato',
-      centro: 'Instituto: completar en src/data.js',
-      estado: 'Modalidad: completar · Años: completar',
-      descripcion: 'Sustituye estos textos por el nombre del instituto, la modalidad y los años exactos.',
+      centro: 'Instituto: IES Floridablanca, Murcia',
+      estado: 'Modalidad: Ingeniería y Tecnología',
+      descripcion: 'Modalidad: Ciencias y Tecnología, 2023-2025',
       icono: 'BookOpen',
     },
   ],
@@ -114,48 +114,45 @@ export const sobreMi = {
     {
       titulo: 'Gestor Salud ADRA',
       tipo: 'Proyecto intermodular · 2º DAM',
-      descripcion: 'Aplicación en Java para la gestión de salud y medicación, desarrollada en equipo.',
-      etiquetas: ['Java', 'Trabajo en equipo'],
+      descripcion: 'Aplicación en Java para la gestión de salud y medicación, desarrollada en equipo',
+      etiquetas: ['Java', 'Android'],
     },
     {
       titulo: 'Proyecto Houston Ticket',
       tipo: 'Proyecto en equipo · 2º DAM',
-      descripcion: 'Aplicación móvil para la gestión de tickets e incidencias, desarrollada en equipo.',
-      etiquetas: ['Android', 'Java', 'SQL'],
+      descripcion: 'Aplicación móvil para la gestión de tickets e incidencias, desarrollada con IA',
+      etiquetas: ['React', 'Apple', 'SQL'],
     },
     {
       titulo: 'Aprendizaje práctico continuo',
       tipo: 'Desarrollo web y diseño',
-      descripcion: 'Arquitectura de software, despliegue de servidores y práctica diaria con React, Tailwind CSS y UX/UI.',
+      descripcion: 'Arquitectura de software, despliegue de servidores y práctica diaria con React, Tailwind CSS y UX/UI',
       etiquetas: ['React', 'Tailwind', 'Linux'],
     },
   ],
 
-  // Prácticas o empleos concretos. Añade un objeto por cada uno; se mostrarán junto a la experiencia.
-  // Ejemplo:
-  // { titulo: 'Prácticas en X', tipo: 'Empresa · Ciudad', descripcion: '…', etiquetas: ['React'] },
   practicas: [],
 
   // Qué estás haciendo y aprendiendo ahora.
   ahora: [
     {
       titulo: 'Desarrollo Multiplataforma & Full Stack',
-      texto: 'Consolidando aplicaciones conectadas a bases de datos reales.',
+      texto: 'Consolidando aplicaciones conectadas a bases de datos reales',
       icono: 'Layers',
     },
     {
       titulo: 'Diseño UX/UI',
-      texto: 'Creando interfaces limpias, accesibles y centradas en el usuario.',
+      texto: 'Creando interfaces limpias, accesibles y centradas en el usuario',
       icono: 'PenTool',
     },
     {
       titulo: 'Prototipado e Inteligencia Artificial',
-      texto: 'Integrando flujos modernos de desarrollo y automatización.',
+      texto: 'Integrando flujos modernos de desarrollo y automatización',
       icono: 'Sparkles',
     },
   ],
 }
-// ─── MI ENTORNO DE TRABAJO ────────────────────────────────
+//MI ENTORNO DE TRABAJO
 export const entorno = {
   grupos: [
     {
@@ -175,11 +172,8 @@ export const entorno = {
     },
   ],
 
-  // Música mientras programo.
-  // Para mostrar un reproductor de Spotify, pega en embedUrl el enlace de embed de la playlist.
-  // Ejemplo: 'https://open.spotify.com/embed/playlist/TU_ID?utm_source=generator'
 musica: {
-  playlist: 'The Hardest Parte',
+  playlist: 'The Hardest Part',
   genero: 'Coldplay',
   enlace: 'https://open.spotify.com/track/4Tw9JYF9HOuPRyccNWMgwf',
   embedUrl: 'https://open.spotify.com/embed/track/4Tw9JYF9HOuPRyccNWMgwf?utm_source=generator&si=150ed93cb06343d7',
@@ -187,7 +181,6 @@ musica: {
 }
 
 // ─── BITÁCORA TÉCNICA · DECISIONES DETRÁS DEL CÓDIGO ─────
-// Para añadir una entrada, copia un objeto y cambia los textos.
 export const bitacora = [
   {
     id: 'houston-sincronizacion',
@@ -195,23 +188,23 @@ export const bitacora = [
     contexto: 'Android · Java / XML',
     etiquetas: ['Android', 'Java', 'XML', 'SQL'],
     problema:
-      'El técnico tenía que recargar la pantalla para ver si una incidencia había cambiado de estado o tenía nuevos comentarios.',
+      'El técnico tenía que recargar la pantalla para ver si una incidencia había cambiado de estado o tenía nuevos comentarios',
     solucion:
-      'Organicé los estados de cada ticket en un flujo fijo (abierto, en curso, resuelto) y guardé los comentarios en la misma base de datos. Así cada cambio se refleja en la lista y en el detalle sin pasos extra.',
+      'Organicé los estados de cada ticket en un flujo fijo (abierto, en curso, resuelto) y guardé los comentarios en la misma base de datos. Así cada cambio se refleja en la lista y en el detalle sin pasos extra',
     aprendizaje:
-      'Definir los estados antes de programar evita muchos errores. Un flujo claro hace que la interfaz sea más fácil de entender.',
+      'Definir los estados antes de programar evita muchos errores. Un flujo claro hace que la interfaz sea más fácil de entender',
   },
   {
     id: 'adra-accesibilidad',
     titulo: 'Diseño accesible en Gestor Salud ADRA',
     contexto: 'Móvil · UX/UI',
-    etiquetas: ['Android', 'UX/UI', 'Accesibilidad'],
+    etiquetas: ['Android', 'Java', 'Ambito Sanitario'],
     problema:
-      'Los pacientes y los cuidadores necesitan saber a qué hora toca cada medicación, y un calendario lleno de datos confunde.',
+      'Los pacientes y los cuidadores necesitan saber a qué hora toca cada medicación, y un calendario lleno de datos confunde',
     solucion:
-      'Usé pocos colores, textos grandes y avisos con icono y texto a la vez, para que no dependan solo del color. El calendario muestra solo el día actual con las tomas pendientes en primer plano.',
+      'Usé pocos colores, textos grandes y avisos con icono y texto a la vez, para que no dependan solo del color. El calendario muestra solo el día actual con las tomas pendientes en primer plano',
     aprendizaje:
-      'Pensar en el usuario que menos usa la app marca la diferencia. Un diseño sencillo sirve a más personas.',
+      'Pensar en el usuario que menos usa la app marca la diferencia. Un diseño sencillo sirve a más personas',
   },
   {
     id: 'erp-arquitectura',
@@ -219,10 +212,10 @@ export const bitacora = [
     contexto: 'Python · PostgreSQL · Linux',
     etiquetas: ['Python', 'PostgreSQL', 'Linux', 'Docker'],
     problema:
-      'Necesitaba controlar stock, ventas y servicios en servidor sin que un fallo en una parte afectara al resto.',
+      'Necesitaba controlar stock, ventas y servicios en servidor sin que un fallo en una parte afectara al resto',
     solucion:
-      'Elegí PostgreSQL porque las relaciones entre productos, pedidos y stock necesitan integridad. Separé cada servicio en su propio contenedor con Docker en un servidor Linux, así se puede reiniciar o probar uno sin tocar los demás.',
+      'Elegí PostgreSQL porque las relaciones entre productos, pedidos y stock necesitan integridad. Separé cada servicio en su propio contenedor con Docker en un servidor Linux, así se puede reiniciar o probar uno sin tocar los demás',
     aprendizaje:
-      'Una base de datos relacional bien diseñada cuesta más al principio, pero ahorra muchos problemas cuando el sistema crece.',
+      'Una base de datos relacional bien diseñada cuesta más al principio, pero ahorra muchos problemas cuando el sistema crece',
   },
 ]

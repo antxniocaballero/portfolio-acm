@@ -1,0 +1,4 @@
+Tenemos que estar en la ruta = "C:\Users\Usuario\Desktop\VS_workspace\portfolio_ACM\portfolio"
+git add .
+git commit -m "Descripción breve de lo que has cambiado"
+git push
