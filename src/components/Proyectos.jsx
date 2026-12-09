@@ -2,13 +2,22 @@ import { useState } from 'react'
 import { ImageIcon } from 'lucide-react'
 import { proyectos } from '../data.js'
 
+const esUrlSegura = (url) => typeof url === 'string' && /^https:\/\/[^\s]+$/i.test(url)
+
 function ImagenProyecto({ src, alt }) {
   const [falla, setFalla] = useState(false)
 
   return (
     <div className="relative h-52 w-full overflow-hidden rounded-xl border border-negro bg-beige dark:border-[#27272A] dark:bg-[#1C1C1F]">
       {!falla ? (
-        <img src={src} alt={alt} onError={() => setFalla(true)} className="h-full w-full object-cover" />
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFalla(true)}
+          className="h-full w-full object-cover"
+        />
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
           <ImageIcon className="h-8 w-8 text-gris dark:text-zinc-400" strokeWidth={1.5} />
@@ -42,9 +51,16 @@ export default function Proyectos() {
               <p className="text-base leading-relaxed text-gris dark:text-zinc-400">{p.descripcion}</p>
             </div>
 
-            <a href={p.github} target="_blank" rel="noreferrer" className="boton boton-primario mt-auto w-fit rounded-xl">
-              Ver repositorio ↗
-            </a>
+            {esUrlSegura(p.github) && (
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="boton boton-primario mt-auto w-fit rounded-xl"
+              >
+                Ver repositorio ↗
+              </a>
+            )}
           </article>
         ))}
       </div>

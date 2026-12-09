@@ -58,10 +58,6 @@ function Ecualizador({ sonando }) {
   )
 }
 
-function MentorEntorno() {
-  return null
-}
-
 function EntornoCard() {
   const [sonando, setSonando] = useState(false)
   const { musica } = entorno
@@ -119,6 +115,7 @@ function EntornoCard() {
               title={`Playlist ${musica.playlist} en Spotify`}
               src={musica.embedUrl}
               loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-popups"
               className="h-20 w-full rounded-xl"
               allow="encrypted-media"
             />
@@ -136,7 +133,7 @@ function EntornoCard() {
               <a
                 href={musica.enlace}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-black px-4 py-2.5 text-sm font-bold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white dark:border-zinc-500 dark:text-zinc-100 dark:hover:bg-white dark:hover:text-[#0A0A0A]"
               >
                 Abrir en Spotify
@@ -291,6 +288,7 @@ export default function SobreMi() {
               title="Mapa del IES Ingeniero de la Cierva en Murcia"
               src={mapaSrc}
               loading="lazy"
+              sandbox="allow-scripts allow-same-origin allow-popups"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-full w-full"
             />

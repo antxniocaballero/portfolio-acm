@@ -34,11 +34,10 @@ export default function Inicio() {
         </motion.p>
 
         <motion.div {...subida(0.35)} className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          
-          <a href={perfil.github} target="_blank" rel="noreferrer" className={botonSecundario}>
+          <a href={perfil.github} target="_blank" rel="noopener noreferrer" className={botonSecundario}>
             GitHub
           </a>
-          
+
           <a
             href="#proyectos"
             className="inline-flex items-center gap-2 rounded-xl bg-[#0A0A0A] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-[#0A0A0A] dark:hover:bg-zinc-200"
@@ -47,7 +46,7 @@ export default function Inicio() {
             <ArrowUpRight className="h-4 w-4" />
           </a>
 
-          <a href={perfil.linkedin} target="_blank" rel="noreferrer" className={botonSecundario}>
+          <a href={perfil.linkedin} target="_blank" rel="noopener noreferrer" className={botonSecundario}>
             LinkedIn
           </a>
         </motion.div>

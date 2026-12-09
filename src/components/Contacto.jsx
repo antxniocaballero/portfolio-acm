@@ -21,13 +21,27 @@ const etiquetas = {
   asunto: 'Asunto o duda',
 }
 
+const limites = {
+  nombre: 60,
+  apellidos: 80,
+  correo: 120,
+  asunto: 1500,
+}
+
 const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const OBLIGATORIO = 'Campo obligatorio'
+
+const limpiarTexto = (valor) => valor.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim()
 
 const validar = (d) => {
   const e = {}
   Object.keys(etiquetas).forEach((k) => {
-    if (!d[k].trim()) e[k] = OBLIGATORIO
+    const limpio = d[k].trim()
+    if (!limpio) {
+      e[k] = OBLIGATORIO
+    } else if (limpio.length > limites[k]) {
+      e[k] = `Máximo ${limites[k]} caracteres`
+    }
   })
   if (!e.correo && !regexCorreo.test(d.correo.trim())) {
     e.correo = 'El formato del correo no es válido'
@@ -65,8 +79,13 @@ export default function Contacto() {
     setErrores(nuevos)
     if (Object.keys(nuevos).length > 0) return
 
-    const nombreCompleto = `${datos.nombre.trim()} ${datos.apellidos.trim()}`
-    const cuerpo = `${datos.asunto.trim()}\n\n—\nNombre: ${nombreCompleto}\nCorreo de contacto: ${datos.correo.trim()}`
+    const nombreSeguro = limpiarTexto(datos.nombre).replace(/[\r\n]+/g, ' ')
+    const apellidosSeguro = limpiarTexto(datos.apellidos).replace(/[\r\n]+/g, ' ')
+    const correoSeguro = limpiarTexto(datos.correo).replace(/[\r\n]+/g, '')
+    const asuntoSeguro = limpiarTexto(datos.asunto)
+
+    const nombreCompleto = `${nombreSeguro} ${apellidosSeguro}`
+    const cuerpo = `${asuntoSeguro}\n\n—\nNombre: ${nombreCompleto}\nCorreo de contacto: ${correoSeguro}`
     const url =
       `https://mail.google.com/mail/?view=cm&fs=1` +
       `&to=${encodeURIComponent(GMAIL_DESTINO)}` +
@@ -103,14 +122,32 @@ export default function Contacto() {
             <label htmlFor="nombre" className="text-sm font-bold">
               Nombre <span className="text-red-600">*</span>
             </label>
-            <input id="nombre" name="nombre" value={datos.nombre} onChange={cambiar} required className={claseCampo(errores.nombre)} />
+            <input
+              id="nombre"
+              name="nombre"
+              autoComplete="given-name"
+              maxLength={limites.nombre}
+              value={datos.nombre}
+              onChange={cambiar}
+              required
+              className={claseCampo(errores.nombre)}
+            />
             {errores.nombre && <p className="text-xs font-semibold text-red-600">{errores.nombre}</p>}
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="apellidos" className="text-sm font-bold">
               Apellidos <span className="text-red-600">*</span>
             </label>
-            <input id="apellidos" name="apellidos" value={datos.apellidos} onChange={cambiar} required className={claseCampo(errores.apellidos)} />
+            <input
+              id="apellidos"
+              name="apellidos"
+              autoComplete="family-name"
+              maxLength={limites.apellidos}
+              value={datos.apellidos}
+              onChange={cambiar}
+              required
+              className={claseCampo(errores.apellidos)}
+            />
             {errores.apellidos && <p className="text-xs font-semibold text-red-600">{errores.apellidos}</p>}
           </div>
         </div>
@@ -119,7 +156,17 @@ export default function Contacto() {
           <label htmlFor="correo" className="text-sm font-bold">
             Correo electrónico <span className="text-red-600">*</span>
           </label>
-          <input id="correo" type="email" name="correo" value={datos.correo} onChange={cambiar} required className={claseCampo(errores.correo)} />
+          <input
+            id="correo"
+            type="email"
+            name="correo"
+            autoComplete="email"
+            maxLength={limites.correo}
+            value={datos.correo}
+            onChange={cambiar}
+            required
+            className={claseCampo(errores.correo)}
+          />
           {errores.correo && <p className="text-xs font-semibold text-red-600">{errores.correo}</p>}
         </div>
 
@@ -127,7 +174,16 @@ export default function Contacto() {
           <label htmlFor="asunto" className="text-sm font-bold">
             Asunto o duda <span className="text-red-600">*</span>
           </label>
-          <textarea id="asunto" name="asunto" rows={6} value={datos.asunto} onChange={cambiar} required className={`${claseCampo(errores.asunto)} resize-y`} />
+          <textarea
+            id="asunto"
+            name="asunto"
+            rows={6}
+            maxLength={limites.asunto}
+            value={datos.asunto}
+            onChange={cambiar}
+            required
+            className={`${claseCampo(errores.asunto)} resize-y`}
+          />
           {errores.asunto && <p className="text-xs font-semibold text-red-600">{errores.asunto}</p>}
         </div>
 
@@ -135,7 +191,7 @@ export default function Contacto() {
           <p role="alert" className="rounded-xl border border-red-600 px-4 py-3 text-sm font-semibold text-red-600">
             {hayObligatorios
               ? `Faltan por completar los campos obligatorios: ${camposFaltan}.`
-              : 'Revisa el formato del correo electrónico.'}
+              : 'Revisa los datos introducidos en el formulario.'}
           </p>
         )}
 
@@ -160,7 +216,7 @@ export default function Contacto() {
         </div>
 
         <div className="flex flex-col gap-4 sm:flex-row">
-          <a href={perfil.github} target="_blank" rel="noreferrer" className={tarjetaRed}>
+          <a href={perfil.github} target="_blank" rel="noopener noreferrer" className={tarjetaRed}>
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 text-[#0A0A0A] dark:border-[#27272A] dark:text-zinc-100">
               <IconoGithub className="h-5 w-5" />
             </span>
@@ -171,7 +227,7 @@ export default function Contacto() {
             <ArrowUpRight className="ml-auto h-4 w-4 text-zinc-500 transition-colors group-hover:text-black dark:text-zinc-400 dark:group-hover:text-zinc-100" />
           </a>
 
-          <a href={perfil.linkedin} target="_blank" rel="noreferrer" className={tarjetaRed}>
+          <a href={perfil.linkedin} target="_blank" rel="noopener noreferrer" className={tarjetaRed}>
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 text-[#0A0A0A] dark:border-[#27272A] dark:text-zinc-100">
               <IconoLinkedin className="h-5 w-5" />
             </span>

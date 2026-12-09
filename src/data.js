@@ -1,7 +1,7 @@
 // Datos del portfolio. Edita aquí tu información.
 
-// Pon tu correo de Gmail aquí. Los mensajes del formulario llegarán a esta dirección.
-export const GMAIL_DESTINO = 'tu-correo@gmail.com'
+// Evita el scraping automático del correo en el bundle estático
+export const GMAIL_DESTINO = ['antxniocaballero', 'gmail.com'].join('@')
 
 export const perfil = {
   nombre: 'Antonio José Caballero Muñoz',
@@ -172,11 +172,11 @@ export const entorno = {
     },
   ],
 
-musica: {
-  playlist: 'The Hardest Part',
-  genero: 'Coldplay',
-  enlace: 'https://open.spotify.com/track/4Tw9JYF9HOuPRyccNWMgwf',
-  embedUrl: 'https://open.spotify.com/embed/track/4Tw9JYF9HOuPRyccNWMgwf?utm_source=generator&si=150ed93cb06343d7',
+  musica: {
+    playlist: 'The Hardest Part',
+    genero: 'Coldplay',
+    enlace: 'https://open.spotify.com/track/4Tw9JYF9HOuPRyccNWMgwf',
+    embedUrl: 'https://open.spotify.com/embed/track/4Tw9JYF9HOuPRyccNWMgwf?utm_source=generator&si=150ed93cb06343d7',
   },
 }
 
