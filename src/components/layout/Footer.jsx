@@ -8,7 +8,7 @@ export default function Footer({ alAbrirConfiguracionCookies }) {
       <div className="mx-auto flex max-w-300 flex-col gap-4 px-5 py-6 font-mono text-xs font-normal text-tinta md:flex-row md:items-center md:justify-between md:px-10">
         <div className="flex flex-col gap-1">
           <span>© {ANIO} {perfil.nombre}</span>
-          <span className="text-tinta-suave">{perfil.titulo} · {perfil.ubicacion}</span>
+          <span className="text-tinta-suave">{perfil.titulo} / {perfil.ubicacion}</span>
         </div>
 
         <nav aria-label="Enlaces legales" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-tinta-suave">

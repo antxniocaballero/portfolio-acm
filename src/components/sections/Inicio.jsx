@@ -18,18 +18,15 @@ export default function Inicio() {
       <div className="relative z-10 mx-auto max-w-300 px-5 py-14 md:px-10 md:py-20">
         {/* Bloque principal: presentación directa */}
         <motion.div {...entrada(0)} className="flex flex-col items-start border-b border-borde pb-14">
-          <p className="etiqueta">
-            {perfil.titulo} · {perfil.ubicacion}
-          </p>
 
           <h1 className="mt-4 max-w-5xl text-balance text-4xl font-bold leading-[1.06] tracking-tight text-tinta sm:text-5xl md:text-6xl">
             {perfil.nombre}
           </h1>
 
           <p className="mt-6 max-w-4xl text-base leading-[1.7] tracking-[0.005em] text-tinta-suave md:text-lg">
-            Estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma. Construyo aplicaciones
-            Android, software de escritorio en Python y Java, e interfaces web en React conectadas
-            a bases de datos reales, cuidando la claridad y la experiencia de uso.
+            Estudiante de 2º de Desarrollo de Aplicaciones Multiplataforma, me gusta desarrollar aplicaciones
+            Android/iOS, software de escritorio en Python y Java, e interfaces web en React conectadas
+            a bases de datos reales, cuidando la claridad y la experiencia del usuario
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">

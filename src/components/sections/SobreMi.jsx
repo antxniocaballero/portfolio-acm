@@ -148,9 +148,9 @@ function Bitacora() {
   return (
     <section className="mt-20">
       <div className="cabecera-seccion mb-10">
-        <p className="etiqueta">Build in public</p>
+        <p className="etiqueta">Proyectos publicos</p>
         <h2 className="titulo-seccion text-3xl md:text-4xl">
-          Bitácora técnica · Decisiones detrás del código
+          Bitácora técnica - Decisiones detrás del código
         </h2>
       </div>
 
@@ -184,7 +184,7 @@ export default function SobreMi({ cookiesTerceros = false, alAbrirConfiguracionC
       </div>
 
       <div className="grid gap-4 md:grid-cols-6">
-        {/* Bloque 1 · Presentación y CV */}
+        {/*Presentación y CV */}
         <Tarjeta className="md:col-span-6">
           <div className="max-w-3xl space-y-5 text-base leading-relaxed text-tinta-suave md:text-lg">
             <p className="etiqueta">¿Quién soy?</p>
@@ -208,7 +208,7 @@ export default function SobreMi({ cookiesTerceros = false, alAbrirConfiguracionC
           </a>
         </Tarjeta>
 
-        {/* Bloque 2 · Mapa a color */}
+        {/*Mapa*/}
         <Tarjeta className="md:col-span-4" delay={0.05}>
           <p className="etiqueta mb-5">Ubicación</p>
           <div className="relative h-72 overflow-hidden rounded-md border border-borde md:h-80">
@@ -246,7 +246,7 @@ export default function SobreMi({ cookiesTerceros = false, alAbrirConfiguracionC
           </div>
         </Tarjeta>
 
-        {/* Bloque 3 · Formación */}
+        {/*Formación */}
         <Tarjeta className="md:col-span-2" delay={0.1}>
           <p className="etiqueta mb-5">Formación</p>
           <ol className="flex flex-col gap-6">
@@ -271,7 +271,7 @@ export default function SobreMi({ cookiesTerceros = false, alAbrirConfiguracionC
           </ol>
         </Tarjeta>
 
-        {/* Bloque 4 · Experiencia */}
+        {/*Experiencia */}
         <Tarjeta className="md:col-span-6" delay={0.05}>
           <p className="etiqueta mb-6">Experiencia y aprendizaje práctico</p>
           <div className="grid gap-4 md:grid-cols-3">
@@ -295,7 +295,7 @@ export default function SobreMi({ cookiesTerceros = false, alAbrirConfiguracionC
           </div>
         </Tarjeta>
 
-        {/* Bloque 5 · Qué estoy haciendo ahora */}
+        {/*Qué estoy haciendo ahora */}
         <div className="md:col-span-6">
           <p className="etiqueta mb-4 px-1">Qué estoy haciendo y aprendiendo ahora</p>
           <div className="grid gap-4 md:grid-cols-3">
@@ -322,11 +322,11 @@ export default function SobreMi({ cookiesTerceros = false, alAbrirConfiguracionC
           </div>
         </div>
 
-        {/* Bloque 6 · Mi entorno de trabajo */}
+        {/*Mi entorno de trabajo */}
         <EntornoCard />
       </div>
 
-      {/* Bloque 7 · Bitácora técnica */}
+      {/*Bitácora técnica */}
       <Bitacora />
     </section>
   )

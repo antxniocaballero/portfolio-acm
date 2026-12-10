@@ -107,7 +107,7 @@ export default function Contacto() {
           ¿Tienes alguna duda o interés? ¡Hablemos!
         </h2>
         <p className="mt-4 font-mono text-xs text-tinta-suave">
-          <span className="text-error">*</span> Todos los campos son obligatorios.
+          <span className="text-error">* </span> Todos los campos son obligatorios
         </p>
       </div>
 
@@ -119,7 +119,7 @@ export default function Contacto() {
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="flex flex-col gap-2">
             <label htmlFor="nombre" className="text-sm font-semibold text-tinta">
-              Nombre <span className="text-error">*</span>
+              Nombre <span className="text-error"> *</span>
             </label>
             <input
               id="nombre"
@@ -135,7 +135,7 @@ export default function Contacto() {
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="apellidos" className="text-sm font-semibold text-tinta">
-              Apellidos <span className="text-error">*</span>
+              Apellidos <span className="text-error"> *</span>
             </label>
             <input
               id="apellidos"
@@ -153,7 +153,7 @@ export default function Contacto() {
 
         <div className="flex flex-col gap-2">
           <label htmlFor="correo" className="text-sm font-semibold text-tinta">
-            Correo electrónico <span className="text-error">*</span>
+            Correo electrónico <span className="text-error"> *</span>
           </label>
           <input
             id="correo"
@@ -171,7 +171,7 @@ export default function Contacto() {
 
         <div className="flex flex-col gap-2">
           <label htmlFor="asunto" className="text-sm font-semibold text-tinta">
-            Asunto o duda <span className="text-error">*</span>
+            Asunto o duda <span className="text-error"> *</span>
           </label>
           <textarea
             id="asunto"
@@ -212,7 +212,7 @@ export default function Contacto() {
               >
                 Política de Privacidad
               </a>{' '}
-              y consiento el tratamiento de mis datos para gestionar mi consulta. <span className="text-error">*</span>
+              y consiento el tratamiento de mis datos para gestionar mi consulta <span className="text-error"> *</span>
             </span>
           </label>
           {errores.privacidad && <p className="font-mono text-xs font-medium text-error">{errores.privacidad}</p>}
@@ -228,7 +228,7 @@ export default function Contacto() {
             <strong className="text-tinta">Derechos:</strong> Acceder, rectificar y suprimir los datos, así como otros derechos detallados en la{' '}
             <a href="#politica-privacidad" className="underline decoration-acento underline-offset-4 hover:text-tinta">
               Política de Privacidad
-            </a>.
+            </a>
           </p>
         </div>
 

@@ -6,7 +6,7 @@ export default function NotFound() {
         404
       </h1>
       <p className="mt-6 max-w-md text-lg text-tinta-suave">
-        Esta ruta no existe o se ha movido.
+        Esta ruta no existe o se ha movido
       </p>
       <a href={`${import.meta.env.BASE_URL}#inicio`} className="boton boton-primario mt-10">
         Volver al inicio

@@ -1,6 +1,4 @@
-// Datos del portfolio. Edita aquí tu información.
-
-// Evita el scraping automático del correo en el bundle estático
+// Datos del portfolio
 export const GMAIL_DESTINO = ['antxniocaballero', 'gmail.com'].join('@')
 
 export const perfil = {
@@ -72,8 +70,7 @@ export const etiquetasCategoria = {
   movil: 'Móvil y Escritorio',
   backend: 'Backend y Datos',
 }
-// ─── SOBRE MÍ ─────────────────────────────────────────────
-// Edita aquí todo el contenido de la vista. No hace falta tocar componentes.
+//SOBRE MÍ
 export const sobreMi = {
   historia: [
     'Soy Antonio José Caballero Muñoz, estudiante de Desarrollo de Aplicaciones Multiplataforma en Murcia, construyo aplicaciones móviles, de escritorio y web',
@@ -83,10 +80,10 @@ export const sobreMi = {
 
   mapa: {
     consulta: 'IES Ingeniero de la Cierva, Patiño, Murcia',
-    etiqueta: 'IES Ingeniero de la Cierva · Murcia, España',
+    etiqueta: 'IES Ingeniero de la Cierva - Murcia, España',
   },
 
-  // Formación académica. Completa los campos marcados como "completar".
+  //Formación académica
   formacion: [
     {
       titulo: 'Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (2º DAM)',
@@ -104,22 +101,22 @@ export const sobreMi = {
     },
   ],
 
-  // Proyectos y trayectoria práctica.
+  // Proyectos y trayectoria práctica
   experiencia: [
     {
       titulo: 'Gestor Salud ADRA',
-      tipo: 'Proyecto intermodular · 2º DAM',
+      tipo: 'Proyecto intermodular - 2º DAM',
       descripcion: 'Aplicación en Java para la gestión de salud y medicación, desarrollada en equipo',
       etiquetas: ['Java', 'Android'],
     },
     {
       titulo: 'Proyecto Houston Ticket',
-      tipo: 'Proyecto en equipo · 2º DAM',
+      tipo: 'Proyecto en equipo - 2º DAM',
       descripcion: 'Aplicación móvil para la gestión de tickets e incidencias, desarrollada con IA',
       etiquetas: ['React', 'Apple', 'SQL'],
     },
     {
-      titulo: 'Aprendizaje práctico continuo',
+      titulo: 'Proyectos de Aprendizaje',
       tipo: 'Desarrollo web y diseño',
       descripcion: 'Arquitectura de software, despliegue de servidores y práctica diaria con React, Tailwind CSS y UX/UI',
       etiquetas: ['React', 'Tailwind', 'Linux'],
@@ -128,7 +125,6 @@ export const sobreMi = {
 
   practicas: [],
 
-  // Qué estás haciendo y aprendiendo ahora.
   ahora: [
     {
       titulo: 'Desarrollo Multiplataforma & Full Stack',
@@ -168,12 +164,12 @@ export const entorno = {
   ],
 }
 
-// ─── BITÁCORA TÉCNICA · DECISIONES DETRÁS DEL CÓDIGO ─────
+//BITÁCORA TÉCNICA
 export const bitacora = [
   {
     id: 'houston-sincronizacion',
     titulo: 'Sincronización en tiempo real en Houston Ticket',
-    contexto: 'Android · Java / XML',
+    contexto: 'Android - Java / XML',
     etiquetas: ['Android', 'Java', 'XML', 'SQL'],
     problema:
       'El técnico tenía que recargar la pantalla para ver si una incidencia había cambiado de estado o tenía nuevos comentarios',
@@ -185,7 +181,7 @@ export const bitacora = [
   {
     id: 'adra-accesibilidad',
     titulo: 'Diseño accesible en Gestor Salud ADRA',
-    contexto: 'Móvil · UX/UI',
+    contexto: 'Móvil - UX/UI',
     etiquetas: ['Android', 'Java', 'Ambito Sanitario'],
     problema:
       'Los pacientes y los cuidadores necesitan saber a qué hora toca cada medicación, y un calendario lleno de datos confunde',
@@ -197,7 +193,7 @@ export const bitacora = [
   {
     id: 'erp-arquitectura',
     titulo: 'Arquitectura y despliegue del ERP y Odoo',
-    contexto: 'Python · PostgreSQL · Linux',
+    contexto: 'Python - PostgreSQL - Linux',
     etiquetas: ['Python', 'PostgreSQL', 'Linux', 'Docker'],
     problema:
       'Necesitaba controlar stock, ventas y servicios en servidor sin que un fallo en una parte afectara al resto',

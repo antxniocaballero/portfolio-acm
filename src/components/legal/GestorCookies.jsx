@@ -87,7 +87,7 @@ export default function GestorCookies({ alCambiarConsentimiento, abrirConfigurac
               <Cookie className="h-5 w-5" strokeWidth={1.6} />
             </span>
             <div>
-              <p className="etiqueta">Cumplimiento RGPD · LSSI-CE</p>
+              <p className="etiqueta">Cumplimiento RGPD - LSSI-CE</p>
               <h2 id="titulo-cookies" className="text-lg font-bold tracking-tight text-tinta sm:text-xl md:text-2xl">
                 Configuración de privacidad y cookies
               </h2>
