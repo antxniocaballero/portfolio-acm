@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, ImageIcon } from 'lucide-react'
-import { proyectos } from '../data.js'
+import { proyectos } from '../../data.js'
 
 const esUrlSegura = (url) => typeof url === 'string' && /^https:\/\/[^\s]+$/i.test(url)
 
@@ -30,7 +30,7 @@ function ImagenProyecto({ src, alt }) {
 
 export default function Proyectos() {
   return (
-    <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-10 md:py-24">
+    <section className="mx-auto max-w-300 px-5 py-16 md:px-10 md:py-24">
       <div className="cabecera-seccion">
         <p className="etiqueta">Trabajo</p>
         <h2 className="titulo-seccion">

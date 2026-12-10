@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import Navbar from './components/Navbar.jsx'
-import Inicio from './components/Inicio.jsx'
-import Proyectos from './components/Proyectos.jsx'
-import Stack from './components/Stack.jsx'
-import SobreMi from './components/SobreMi.jsx'
-import Contacto from './components/Contacto.jsx'
-import Footer from './components/Footer.jsx'
-import NotFound from './components/NotFound.jsx'
-import GestorCookies from './components/GestorCookies.jsx'
-import GhostFibers from './components/GhostFibers.jsx'
-import { AvisoLegal, PoliticaCookies, PoliticaPrivacidad } from './components/TextosLegales.jsx'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import Navbar from './components/layout/Navbar.jsx'
+import Inicio from './components/sections/Inicio.jsx'
+import Proyectos from './components/sections/Proyectos.jsx'
+import Stack from './components/sections/Stack.jsx'
+import SobreMi from './components/sections/SobreMi.jsx'
+import Contacto from './components/sections/Contacto.jsx'
+import Footer from './components/layout/Footer.jsx'
+import NotFound from './components/layout/NotFound.jsx'
+import GestorCookies from './components/legal/GestorCookies.jsx'
+import GhostFibers from './components/background/GhostFibers.jsx'
+import { AvisoLegal, PoliticaCookies, PoliticaPrivacidad } from './components/legal/TextosLegales.jsx'
 
 const SECCIONES = [
   'inicio',
@@ -83,7 +83,7 @@ export default function App() {
   const webBloqueada = !consentimiento.decidido || abrirConfigCookies
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <GestorCookies
         alCambiarConsentimiento={setConsentimiento}
         abrirConfiguracion={abrirConfigCookies}
@@ -144,6 +144,6 @@ export default function App() {
           <Footer alAbrirConfiguracionCookies={() => setAbrirConfigCookies(true)} />
         </div>
       </div>
-    </>
+    </MotionConfig>
   )
 }

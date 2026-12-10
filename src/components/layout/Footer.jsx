@@ -1,11 +1,11 @@
-import { perfil } from '../data.js'
+import { perfil } from '../../data.js'
 
 const ANIO = new Date().getFullYear()
 
 export default function Footer({ alAbrirConfiguracionCookies }) {
   return (
     <footer className="border-t border-borde bg-crema">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-6 font-mono text-xs font-normal text-tinta md:flex-row md:items-center md:justify-between md:px-10">
+      <div className="mx-auto flex max-w-300 flex-col gap-4 px-5 py-6 font-mono text-xs font-normal text-tinta md:flex-row md:items-center md:justify-between md:px-10">
         <div className="flex flex-col gap-1">
           <span>© {ANIO} {perfil.nombre}</span>
           <span className="text-tinta-suave">{perfil.titulo} · {perfil.ubicacion}</span>

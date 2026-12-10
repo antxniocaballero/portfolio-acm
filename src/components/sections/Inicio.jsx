@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { perfil, proyectos } from '../data.js'
+import { perfil, proyectos } from '../../data.js'
 
 const entrada = (delay) => ({
   initial: { opacity: 0, y: 16 },
@@ -15,7 +15,7 @@ const destacados = proyectos.slice(0, 3)
 export default function Inicio() {
   return (
     <section className="relative isolate overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-14 md:px-10 md:py-20">
+      <div className="relative z-10 mx-auto max-w-300 px-5 py-14 md:px-10 md:py-20">
         {/* Bloque principal: presentación directa */}
         <motion.div {...entrada(0)} className="flex flex-col items-start border-b border-borde pb-14">
           <p className="etiqueta">

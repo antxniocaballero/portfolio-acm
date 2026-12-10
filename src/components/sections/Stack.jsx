@@ -4,7 +4,7 @@ import {
   Atom, Boxes, Braces, Coffee, Code2, Database,
   GitBranch, LayoutTemplate, ListFilter, Smartphone, Wind,
 } from 'lucide-react'
-import { stackTecnologias, filtrosStack, etiquetasCategoria } from '../data.js'
+import { stackTecnologias, filtrosStack, etiquetasCategoria } from '../../data.js'
 
 const iconos = {
   Atom, Boxes, Braces, Coffee, Code2, Database,
@@ -21,7 +21,7 @@ export default function Stack() {
 
   return (
     <section className="relative overflow-hidden py-16 md:py-24">
-      <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-10">
+      <div className="relative z-10 mx-auto max-w-300 px-5 md:px-10">
         <div className="cabecera-seccion flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="etiqueta">Tecnologías</p>

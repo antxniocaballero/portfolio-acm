@@ -4,7 +4,7 @@ import {
   BookOpen, Briefcase, ChevronDown, Download, GraduationCap,
   Layers, MapPin, Monitor, PenTool, Sparkles, Terminal, Code2,
 } from 'lucide-react'
-import { bitacora, entorno, sobreMi } from '../data.js'
+import { bitacora, entorno, sobreMi } from '../../data.js'
 
 const iconos = {
   BookOpen, Briefcase, GraduationCap, Layers, MapPin, PenTool, Sparkles, Code2,
@@ -175,7 +175,7 @@ export default function SobreMi({ cookiesTerceros = false, alAbrirConfiguracionC
   const experiencia = [...sobreMi.experiencia, ...sobreMi.practicas]
 
   return (
-    <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-10 md:py-24">
+    <section className="mx-auto max-w-300 px-5 py-16 md:px-10 md:py-24">
       <div className="cabecera-seccion">
         <p className="etiqueta">Perfil de antxniocaballero</p>
         <h2 className="titulo-seccion">

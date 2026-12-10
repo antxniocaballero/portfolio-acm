@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { perfil } from '../data.js'
+import { perfil } from '../../data.js'
 
 const enlaces = [
   { id: 'inicio', texto: 'Inicio' },
@@ -18,7 +18,7 @@ export default function Navbar({ seccion }) {
     <header className="sticky top-0 z-40 border-b border-borde/80 bg-crema/65 backdrop-blur-lg transition-colors">
       <nav
         aria-label="Navegación principal"
-        className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 md:px-10"
+        className="mx-auto flex max-w-300 items-center justify-between gap-4 px-5 py-4 md:px-10"
       >
         <a href="#inicio" className="font-mono text-base font-semibold tracking-tight text-tinta">
           {perfil.nombreCorto}

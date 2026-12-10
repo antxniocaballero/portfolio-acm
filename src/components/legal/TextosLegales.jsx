@@ -1,10 +1,10 @@
-import { perfil, GMAIL_DESTINO } from '../data.js'
+import { perfil, GMAIL_DESTINO } from '../../data.js'
 
 const FECHA_ACTUALIZACION = 'Diciembre de 2026'
 
 export function AvisoLegal() {
   return (
-    <section className="mx-auto max-w-[900px] px-4 py-12 sm:px-6 md:px-10 md:py-24">
+    <section className="mx-auto max-w-225 px-4 py-12 sm:px-6 md:px-10 md:py-24">
       <div className="cabecera-seccion">
         <p className="etiqueta">Información legal · LSSI-CE</p>
         <h1 className="titulo-seccion">Aviso Legal</h1>
@@ -17,7 +17,7 @@ export function AvisoLegal() {
           <p>
             En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), se ponen a disposición de los usuarios los siguientes datos identificativos del titular de este sitio web:
           </p>
-          <ul className="list-disc space-y-1.5 pl-5 break-words">
+          <ul className="list-disc space-y-1.5 pl-5 wrap-break-word">
             <li><strong className="text-tinta">Titular:</strong> {perfil.nombre}</li>
             <li><strong className="text-tinta">Actividad:</strong> Portfolio personal y académico de desarrollo de software multiplataforma y web (sin actividad comercial directa ni venta online)</li>
             <li><strong className="text-tinta">Ubicación:</strong> {perfil.ubicacion}</li>
@@ -60,7 +60,7 @@ export function AvisoLegal() {
 
 export function PoliticaPrivacidad() {
   return (
-    <section className="mx-auto max-w-[900px] px-4 py-12 sm:px-6 md:px-10 md:py-24">
+    <section className="mx-auto max-w-225 px-4 py-12 sm:px-6 md:px-10 md:py-24">
       <div className="cabecera-seccion">
         <p className="etiqueta">Protección de datos · RGPD y LOPDGDD</p>
         <h1 className="titulo-seccion">Política de Privacidad</h1>
@@ -73,7 +73,7 @@ export function PoliticaPrivacidad() {
           <p>
             De conformidad con el Reglamento (UE) 2016/679 General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), se informa que el responsable del tratamiento de los datos personales recabados a través de este sitio web es:
           </p>
-          <ul className="list-disc space-y-1.5 pl-5 break-words">
+          <ul className="list-disc space-y-1.5 pl-5 wrap-break-word">
             <li><strong className="text-tinta">Responsable:</strong> {perfil.nombre}</li>
             <li><strong className="text-tinta">Domicilio:</strong> {perfil.ubicacion}</li>
             <li><strong className="text-tinta">Correo electrónico de contacto:</strong> {GMAIL_DESTINO}</li>
@@ -137,7 +137,7 @@ export function PoliticaPrivacidad() {
 
 export function PoliticaCookies({ alAbrirConfiguracion }) {
   return (
-    <section className="mx-auto max-w-[900px] px-4 py-12 sm:px-6 md:px-10 md:py-24">
+    <section className="mx-auto max-w-225 px-4 py-12 sm:px-6 md:px-10 md:py-24">
       <div className="cabecera-seccion">
         <p className="etiqueta">Información sobre cookies · Art. 22.2 LSSI-CE</p>
         <h1 className="titulo-seccion">Política de Cookies</h1>
@@ -155,7 +155,7 @@ export function PoliticaCookies({ alAbrirConfiguracion }) {
         <div className="space-y-3 border-t border-borde pt-6">
           <h2 className="text-base font-bold text-tinta sm:text-lg">2 - Tipos de cookies utilizadas en este sitio web</h2>
           <div className="overflow-x-auto rounded-md border border-borde">
-            <table className="w-full min-w-[540px] border-collapse text-left text-xs md:text-sm">
+            <table className="w-full min-w-135 border-collapse text-left text-xs md:text-sm">
               <thead className="border-b border-borde bg-arena font-mono text-tinta">
                 <tr>
                   <th className="p-3">Nombre / Clave</th>

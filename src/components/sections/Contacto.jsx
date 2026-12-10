@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, Download } from 'lucide-react'
-import { GMAIL_DESTINO, perfil } from '../data.js'
+import { GMAIL_DESTINO, perfil } from '../../data.js'
 
 const IconoGithub = ({ className }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -100,7 +100,7 @@ export default function Contacto() {
     .join(', ')
 
   return (
-    <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-10 md:py-24">
+    <section className="mx-auto max-w-300 px-5 py-16 md:px-10 md:py-24">
       <div className="cabecera-seccion">
         <p className="etiqueta">Sección de contacto</p>
         <h2 className="titulo-seccion">
