@@ -26,7 +26,7 @@ export default function Stack() {
   }
 
   return (
-    <section onMouseMove={moverFoco} className="relative overflow-hidden bg-white py-16 dark:bg-[#0A0A0A] md:py-24">
+    <section onMouseMove={moverFoco} className="relative overflow-hidden bg-papel py-16 md:py-24">
       <div aria-hidden className="patron-puntos pointer-events-none absolute inset-0" />
       <div
         aria-hidden
@@ -38,21 +38,21 @@ export default function Stack() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-10">
-        <div className="mb-12 flex flex-col gap-6 border-b border-black pb-6 dark:border-[#27272A] md:flex-row md:items-end md:justify-between">
+        <div className="cabecera-seccion flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="etiqueta text-zinc-500 dark:text-zinc-400">Tecnologías</p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-zinc-100 md:text-5xl">
-              <strong>Stack</strong> de programación
+            <p className="etiqueta">Tecnologías</p>
+            <h2 className="titulo-seccion">
+              Stack de programación
             </h2>
           </div>
 
           <div className="relative self-start md:self-auto">
-            <ListFilter className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" />
+            <ListFilter className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-tinta-suave" />
             <select
               aria-label="Filtrar tecnologías por área"
               value={filtro}
               onChange={(e) => setFiltro(e.target.value)}
-              className="cursor-pointer appearance-none rounded-xl border border-black bg-white py-3 pl-11 pr-10 text-sm font-bold text-[#0A0A0A] outline-none focus:ring-2 focus:ring-black dark:border-zinc-500 dark:bg-[#121212] dark:text-zinc-100 dark:focus:ring-zinc-300"
+              className="cursor-pointer appearance-none rounded-md border border-borde bg-crema py-2.5 pl-10 pr-10 font-mono text-xs font-medium text-tinta outline-none transition-colors hover:border-acento focus:border-acento focus:ring-1 focus:ring-acento"
             >
               {filtrosStack.map((f) => (
                 <option key={f.valor} value={f.valor}>
@@ -60,7 +60,7 @@ export default function Stack() {
                 </option>
               ))}
             </select>
-            <span aria-hidden className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs">
+            <span aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-tinta-suave">
               ▾
             </span>
           </div>
@@ -78,19 +78,19 @@ export default function Stack() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.25 }}
-                  className="flex flex-col gap-5 rounded-2xl border border-zinc-200 bg-white p-6 transition-colors duration-300 hover:border-black dark:border-[#27272A] dark:bg-[#121212] dark:hover:border-zinc-500"
+                  className="tarjeta flex flex-col gap-5 p-6"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-200 bg-white text-[#0A0A0A] dark:border-[#27272A] dark:bg-[#0A0A0A] dark:text-zinc-100">
-                      <Icono className="h-6 w-6" strokeWidth={1.5} />
+                    <span className="flex h-11 w-11 items-center justify-center rounded-md border border-borde bg-arena text-tinta">
+                      <Icono className="h-5 w-5" strokeWidth={1.5} />
                     </span>
-                    <span className="rounded-full bg-black px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white dark:bg-white dark:text-[#0A0A0A]">
+                    <span className="chip-inverso">
                       {etiquetasCategoria[t.categoria]}
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#0A0A0A] dark:text-zinc-100">{t.nombre}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{t.descripcion}</p>
+                    <h3 className="text-lg font-bold tracking-tight text-tinta">{t.nombre}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-tinta-suave">{t.descripcion}</p>
                   </div>
                 </motion.li>
               )

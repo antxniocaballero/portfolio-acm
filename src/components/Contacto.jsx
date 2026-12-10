@@ -46,24 +46,23 @@ const validar = (d) => {
   if (!e.correo && !regexCorreo.test(d.correo.trim())) {
     e.correo = 'El formato del correo no es válido'
   }
+  if (!d.privacidad) {
+    e.privacidad = 'Debes aceptar la Política de Privacidad para continuar'
+  }
   return e
 }
 
-const claseCampo = (error) =>
-  `w-full rounded-xl border bg-white px-4 py-3 text-base text-[#0A0A0A] outline-none transition-colors focus:border-black focus:ring-2 focus:ring-black dark:bg-[#0A0A0A] dark:text-zinc-100 dark:focus:border-zinc-300 dark:focus:ring-zinc-300 ${
-    error ? 'border-red-600 ring-1 ring-red-600' : 'border-zinc-200 dark:border-[#27272A]'
-  }`
+const claseCampo = (error) => (error ? 'campo campo-error' : 'campo')
 
-const tarjetaRed =
-  'group flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition-colors duration-300 hover:border-black dark:border-[#27272A] dark:bg-[#121212] dark:hover:border-zinc-500'
+const tarjetaRed = 'tarjeta group flex items-center gap-4 p-5'
 
 export default function Contacto() {
-  const [datos, setDatos] = useState({ nombre: '', apellidos: '', correo: '', asunto: '' })
+  const [datos, setDatos] = useState({ nombre: '', apellidos: '', correo: '', asunto: '', privacidad: false })
   const [errores, setErrores] = useState({})
 
   const cambiar = (e) => {
-    const { name, value } = e.target
-    setDatos((d) => ({ ...d, [name]: value }))
+    const { name, value, type, checked } = e.target
+    setDatos((d) => ({ ...d, [name]: type === 'checkbox' ? checked : value }))
     if (errores[name]) {
       setErrores((er) => {
         const nuevo = { ...er }
@@ -96,31 +95,31 @@ export default function Contacto() {
 
   const hayObligatorios = Object.values(errores).includes(OBLIGATORIO)
   const camposFaltan = Object.keys(errores)
-    .filter((k) => errores[k] === OBLIGATORIO)
+    .filter((k) => errores[k] === OBLIGATORIO && etiquetas[k])
     .map((k) => etiquetas[k])
     .join(', ')
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-10 md:py-24">
-      <div className="mb-12 border-b border-zinc-200 pb-6 dark:border-[#27272A]">
-        <p className="etiqueta text-zinc-500 dark:text-zinc-400">Sección de contacto</p>
-        <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-zinc-100 md:text-5xl">
-          ¿Tienes alguna duda o interés? <strong> ¡Hablemos!</strong>
+      <div className="cabecera-seccion">
+        <p className="etiqueta">Sección de contacto</p>
+        <h2 className="titulo-seccion">
+          ¿Tienes alguna duda o interés? ¡Hablemos!
         </h2>
-        <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">
-          <span className="text-red-600">*</span> Todos los campos son obligatorios.
+        <p className="mt-4 font-mono text-xs text-tinta-suave">
+          <span className="text-error">*</span> Todos los campos son obligatorios.
         </p>
       </div>
 
       <form
         onSubmit={enviar}
         noValidate
-        className="flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-6 text-[#0A0A0A] md:p-10 dark:border-[#27272A] dark:bg-[#121212] dark:text-zinc-100"
+        className="tarjeta flex flex-col gap-6 p-6 text-tinta md:p-10"
       >
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="flex flex-col gap-2">
-            <label htmlFor="nombre" className="text-sm font-bold">
-              Nombre <span className="text-red-600">*</span>
+            <label htmlFor="nombre" className="text-sm font-semibold text-tinta">
+              Nombre <span className="text-error">*</span>
             </label>
             <input
               id="nombre"
@@ -132,11 +131,11 @@ export default function Contacto() {
               required
               className={claseCampo(errores.nombre)}
             />
-            {errores.nombre && <p className="text-xs font-semibold text-red-600">{errores.nombre}</p>}
+            {errores.nombre && <p className="font-mono text-xs font-medium text-error">{errores.nombre}</p>}
           </div>
           <div className="flex flex-col gap-2">
-            <label htmlFor="apellidos" className="text-sm font-bold">
-              Apellidos <span className="text-red-600">*</span>
+            <label htmlFor="apellidos" className="text-sm font-semibold text-tinta">
+              Apellidos <span className="text-error">*</span>
             </label>
             <input
               id="apellidos"
@@ -148,13 +147,13 @@ export default function Contacto() {
               required
               className={claseCampo(errores.apellidos)}
             />
-            {errores.apellidos && <p className="text-xs font-semibold text-red-600">{errores.apellidos}</p>}
+            {errores.apellidos && <p className="font-mono text-xs font-medium text-error">{errores.apellidos}</p>}
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="correo" className="text-sm font-bold">
-            Correo electrónico <span className="text-red-600">*</span>
+          <label htmlFor="correo" className="text-sm font-semibold text-tinta">
+            Correo electrónico <span className="text-error">*</span>
           </label>
           <input
             id="correo"
@@ -167,12 +166,12 @@ export default function Contacto() {
             required
             className={claseCampo(errores.correo)}
           />
-          {errores.correo && <p className="text-xs font-semibold text-red-600">{errores.correo}</p>}
+          {errores.correo && <p className="font-mono text-xs font-medium text-error">{errores.correo}</p>}
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="asunto" className="text-sm font-bold">
-            Asunto o duda <span className="text-red-600">*</span>
+          <label htmlFor="asunto" className="text-sm font-semibold text-tinta">
+            Asunto o duda <span className="text-error">*</span>
           </label>
           <textarea
             id="asunto"
@@ -184,64 +183,99 @@ export default function Contacto() {
             required
             className={`${claseCampo(errores.asunto)} resize-y`}
           />
-          {errores.asunto && <p className="text-xs font-semibold text-red-600">{errores.asunto}</p>}
+          {errores.asunto && <p className="font-mono text-xs font-medium text-error">{errores.asunto}</p>}
         </div>
 
         {Object.keys(errores).length > 0 && (
-          <p role="alert" className="rounded-xl border border-red-600 px-4 py-3 text-sm font-semibold text-red-600">
+          <p role="alert" className="rounded-md border border-error bg-arena/50 px-4 py-3 font-mono text-xs font-medium text-error">
             {hayObligatorios
               ? `Faltan por completar los campos obligatorios: ${camposFaltan}.`
               : 'Revisa los datos introducidos en el formulario.'}
           </p>
         )}
 
+        <div className="flex flex-col gap-2">
+          <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-tinta-suave">
+            <input
+              type="checkbox"
+              name="privacidad"
+              checked={datos.privacidad}
+              onChange={cambiar}
+              required
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#B08968]"
+            />
+            <span>
+              He leído y acepto la{' '}
+              <a
+                href="#politica-privacidad"
+                className="font-semibold text-tinta underline decoration-acento underline-offset-4 hover:text-acento"
+              >
+                Política de Privacidad
+              </a>{' '}
+              y consiento el tratamiento de mis datos para gestionar mi consulta. <span className="text-error">*</span>
+            </span>
+          </label>
+          {errores.privacidad && <p className="font-mono text-xs font-medium text-error">{errores.privacidad}</p>}
+        </div>
+
+        <div className="rounded-md border border-borde bg-papel/60 p-4 text-xs leading-relaxed text-tinta-suave">
+          <p className="font-semibold text-tinta">Información básica sobre Protección de Datos (RGPD)</p>
+          <p className="mt-1">
+            <strong className="text-tinta">Responsable:</strong> {perfil.nombre}.{' '}
+            <strong className="text-tinta">Finalidad:</strong> Atender y responder las consultas enviadas mediante correo electrónico.{' '}
+            <strong className="text-tinta">Legitimación:</strong> Consentimiento del interesado.{' '}
+            <strong className="text-tinta">Destinatarios:</strong> No se ceden datos a terceros, salvo obligación legal.{' '}
+            <strong className="text-tinta">Derechos:</strong> Acceder, rectificar y suprimir los datos, así como otros derechos detallados en la{' '}
+            <a href="#politica-privacidad" className="underline decoration-acento underline-offset-4 hover:text-tinta">
+              Política de Privacidad
+            </a>.
+          </p>
+        </div>
+
         <div>
-          <button
-            type="submit"
-            className="rounded-xl bg-[#0A0A0A] px-8 py-3.5 text-sm font-bold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-[#0A0A0A] dark:hover:bg-zinc-200"
-          >
+          <button type="submit" className="boton boton-primario px-8">
             Enviar
           </button>
         </div>
       </form>
 
-      <div className="mt-16 flex flex-col gap-6 border-t border-zinc-200 pt-10 md:flex-row md:items-center md:justify-between dark:border-[#27272A]">
+      <div className="mt-16 flex flex-col gap-6 border-t border-borde pt-10 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-2">
-          <p className="text-lg font-bold text-[#0A0A0A] dark:text-zinc-100">
+          <p className="text-lg font-bold text-tinta">
             Contacta conmigo en las siguientes redes
           </p>
-          <p className="max-w-md text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p className="max-w-md text-sm leading-relaxed text-tinta-suave">
             También puedes seguir mi código, proyectos abiertos o escribirme directamente a través de mis perfiles profesionales...
           </p>
         </div>
 
         <div className="flex flex-col gap-4 sm:flex-row">
           <a href={perfil.github} target="_blank" rel="noopener noreferrer" className={tarjetaRed}>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 text-[#0A0A0A] dark:border-[#27272A] dark:text-zinc-100">
+            <span className="flex h-11 w-11 items-center justify-center rounded-md border border-borde bg-arena text-tinta">
               <IconoGithub className="h-5 w-5" />
             </span>
             <span className="flex flex-col">
-              <span className="font-bold text-[#0A0A0A] dark:text-zinc-100">GitHub</span>
-              <span className="text-sm text-zinc-500 dark:text-zinc-400">antxniocaballero</span>
+              <span className="font-semibold text-tinta">GitHub</span>
+              <span className="font-mono text-xs text-tinta-suave">antxniocaballero</span>
             </span>
-            <ArrowUpRight className="ml-auto h-4 w-4 text-zinc-500 transition-colors group-hover:text-black dark:text-zinc-400 dark:group-hover:text-zinc-100" />
+            <ArrowUpRight className="ml-auto h-4 w-4 text-tinta-suave transition-colors group-hover:text-tinta" />
           </a>
 
           <a href={perfil.linkedin} target="_blank" rel="noopener noreferrer" className={tarjetaRed}>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 text-[#0A0A0A] dark:border-[#27272A] dark:text-zinc-100">
+            <span className="flex h-11 w-11 items-center justify-center rounded-md border border-borde bg-arena text-tinta">
               <IconoLinkedin className="h-5 w-5" />
             </span>
             <span className="flex flex-col">
-              <span className="font-bold text-[#0A0A0A] dark:text-zinc-100">LinkedIn</span>
-              <span className="text-sm text-zinc-500 dark:text-zinc-400">Antonio José Caballero Muñoz</span>
+              <span className="font-semibold text-tinta">LinkedIn</span>
+              <span className="font-mono text-xs text-tinta-suave">Antonio José Caballero Muñoz</span>
             </span>
-            <ArrowUpRight className="ml-auto h-4 w-4 text-zinc-500 transition-colors group-hover:text-black dark:text-zinc-400 dark:group-hover:text-zinc-100" />
+            <ArrowUpRight className="ml-auto h-4 w-4 text-tinta-suave transition-colors group-hover:text-tinta" />
           </a>
 
           <a
             href="/CV_Antonio_Caballero.pdf"
             download="CV_Antonio_Caballero.pdf"
-            className="flex items-center justify-center gap-2 rounded-2xl border border-black bg-white px-5 py-5 text-sm font-bold text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white dark:border-zinc-500 dark:bg-[#0A0A0A] dark:text-zinc-100 dark:hover:bg-white dark:hover:text-[#0A0A0A]"
+            className="boton boton-secundario py-5"
           >
             <Download className="h-4 w-4" />
             Descargar CV (PDF)

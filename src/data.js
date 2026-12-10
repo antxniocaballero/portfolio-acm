@@ -47,11 +47,6 @@ export const proyectos = [
   },
 ]
 
-export const tecnologias = [
-  'Java', 'Android SDK', 'Python', 'React', 'Tailwind CSS', 'JavaScript',
-  'HTML', 'CSS', 'SQL', 'MySQL', 'PostgreSQL', 'Odoo', 'Git', 'Linux',
-]
-
 export const stackTecnologias = [
   { id: 'java', nombre: 'Java', categoria: 'movil', icono: 'Coffee', descripcion: 'Desarrollo de apps Android nativas, lógica orientada a objetos, programación concurrente y acceso a datos con JDBC e Hibernate' },
   { id: 'android', nombre: 'Android SDK', categoria: 'movil', icono: 'Smartphone', descripcion: 'Interfaces móviles en XML con Material Design, navegación entre pantallas, consumo de APIs y persistencia local' },
@@ -171,13 +166,6 @@ export const entorno = {
       items: ['Figma (prototipado UX/UI)', 'Git y GitHub', 'Despliegue de servicios'],
     },
   ],
-
-  musica: {
-    playlist: 'The Hardest Part',
-    genero: 'Coldplay',
-    enlace: 'https://open.spotify.com/track/4Tw9JYF9HOuPRyccNWMgwf',
-    embedUrl: 'https://open.spotify.com/embed/track/4Tw9JYF9HOuPRyccNWMgwf?utm_source=generator&si=150ed93cb06343d7',
-  },
 }
 
 // ─── BITÁCORA TÉCNICA · DECISIONES DETRÁS DEL CÓDIGO ─────

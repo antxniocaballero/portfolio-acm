@@ -1,5 +1,6 @@
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import { perfil } from '../data.js'
-import ThemeToggle from './ThemeToggle.jsx'
 
 const enlaces = [
   { id: 'inicio', texto: 'Inicio' },
@@ -10,36 +11,80 @@ const enlaces = [
 ]
 
 export default function Navbar({ seccion }) {
+  const [abiertoEnSeccion, setAbiertoEnSeccion] = useState(null)
+  const abierto = abiertoEnSeccion === seccion
+
   return (
-    <header className="sticky top-0 z-40 border-b border-negro bg-blanco dark:border-[#27272A] dark:bg-[#0A0A0A]">
-      <nav className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-5 py-4 md:px-10">
-        <a href="#inicio" className="text-lg font-extrabold tracking-tight">
+    <header className="sticky top-0 z-40 border-b border-borde bg-crema/95 backdrop-blur-sm">
+      <nav
+        aria-label="Navegación principal"
+        className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 md:px-10"
+      >
+        <a href="#inicio" className="font-mono text-base font-semibold tracking-tight text-tinta">
           {perfil.nombreCorto}
         </a>
-        <div className="flex items-center gap-5 md:gap-8">
-          <ul className="flex items-center gap-5 overflow-x-auto text-sm [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden">
+
+        {/* Navegación de escritorio */}
+        <ul className="hidden items-center gap-7 text-sm md:flex">
+          {enlaces.map((e) => {
+            const activo = seccion === e.id
+            return (
+              <li key={e.id}>
+                <a
+                  href={`#${e.id}`}
+                  aria-current={activo ? 'page' : undefined}
+                  className={`pb-1 transition-colors ${
+                    activo
+                      ? 'border-b border-acento font-semibold text-tinta'
+                      : 'enlace-subrayado font-medium text-tinta-suave hover:text-tinta'
+                  }`}
+                >
+                  {e.texto}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+
+        {/* Botón de menú móvil */}
+        <button
+          type="button"
+          onClick={() => setAbiertoEnSeccion((actual) => (actual === seccion ? null : seccion))}
+          aria-expanded={abierto}
+          aria-controls="menu-movil"
+          aria-label={abierto ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-borde bg-papel px-3 py-1.5 font-mono text-xs font-medium text-tinta transition-colors hover:border-acento md:hidden"
+        >
+          {abierto ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          <span>{abierto ? 'Cerrar' : 'Menú'}</span>
+        </button>
+      </nav>
+
+      {/* Panel desplegable móvil: muestra todos los enlaces sin recortes */}
+      {abierto && (
+        <div id="menu-movil" className="border-t border-borde bg-crema px-5 py-3 md:hidden">
+          <ul className="flex flex-col divide-y divide-borde">
             {enlaces.map((e) => {
               const activo = seccion === e.id
               return (
-                <li key={e.id} className="shrink-0">
+                <li key={e.id}>
                   <a
                     href={`#${e.id}`}
                     aria-current={activo ? 'page' : undefined}
-                    className={`enlace-subrayado pb-0.5 transition-colors ${
-                      activo
-                        ? 'font-bold'
-                        : 'font-medium text-gris hover:text-negro dark:text-zinc-400 dark:hover:text-zinc-100'
+                    onClick={() => setAbiertoEnSeccion(null)}
+                    className={`flex items-center justify-between py-3 text-sm transition-colors ${
+                      activo ? 'font-semibold text-tinta' : 'font-medium text-tinta-suave hover:text-tinta'
                     }`}
                   >
-                    {e.texto}
+                    <span>{e.texto}</span>
+                    {activo && <span className="font-mono text-xs text-acento">●</span>}
                   </a>
                 </li>
               )
             })}
           </ul>
-          <ThemeToggle />
         </div>
-      </nav>
+      )}
     </header>
   )
 }
