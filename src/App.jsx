@@ -9,6 +9,7 @@ import Contacto from './components/Contacto.jsx'
 import Footer from './components/Footer.jsx'
 import NotFound from './components/NotFound.jsx'
 import GestorCookies from './components/GestorCookies.jsx'
+import GhostFibers from './components/GhostFibers.jsx'
 import { AvisoLegal, PoliticaCookies, PoliticaPrivacidad } from './components/TextosLegales.jsx'
 
 const SECCIONES = [
@@ -89,10 +90,37 @@ export default function App() {
         alCerrarConfiguracion={() => setAbrirConfigCookies(false)}
       />
 
+      {/* Fondo global de fibras para toda la web */}
+      <div
+        aria-hidden="true"
+        style={{ opacity: webBloqueada ? 0.12 : 0.48 }}
+        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
+      >
+        <GhostFibers
+          glowColor="#B8C0CC"
+          lineColor="#FFFFFF"
+          secondaryColor="#6B7280"
+          gradient="depth"
+          layers={3}
+          twist={1.1}
+          threads={68}
+          fiberStyle="dots"
+          depthOfField={0.85}
+          hoverEffect="focus"
+          mouseStrength={0.85}
+          brightness={1}
+          glow={0.65}
+          vignette={0.25}
+          intro={true}
+          mouseInteraction={true}
+          pulseOnClick={true}
+        />
+      </div>
+
       <div
         aria-hidden={webBloqueada}
-        inert={webBloqueada ? '' : undefined}
-        className={`flex min-h-screen flex-col bg-papel text-tinta transition-all duration-500 ${
+        inert={webBloqueada}
+        className={`relative z-10 flex min-h-screen flex-col text-tinta transition-all duration-500 ${
           webBloqueada
             ? 'pointer-events-none select-none scale-[1.01] opacity-60 blur-[5px] saturate-110'
             : 'scale-100 opacity-100 blur-0'
@@ -112,7 +140,9 @@ export default function App() {
             </motion.div>
           </AnimatePresence>
         </main>
-        <Footer alAbrirConfiguracionCookies={() => setAbrirConfigCookies(true)} />
+        <div className="relative z-10">
+          <Footer alAbrirConfiguracionCookies={() => setAbrirConfigCookies(true)} />
+        </div>
       </div>
     </>
   )

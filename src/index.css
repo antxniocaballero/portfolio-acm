@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-/* Tema oscuro fijo en tonos café y marrón cálido */
+/* Tema en grises oscuros y blancos */
 :root {
-  --papel: #1A1410;
-  --crema: #231B16;
-  --arena: #2D231C;
-  --tinta: #FFFFFF;
-  --tinta-suave: #E5DFD9;
-  --acento: #B08968;
-  --borde: #3B2E25;
-  --borde-fuerte: #5C483A;
-  --boton-bg: #7A583E;
-  --boton-tx: #FFFFFF;
-  --boton-hover: #8F684B;
-  --chip-bg: #4A3628;
-  --chip-tx: #FFFFFF;
-  --error: #F2A295;
-  --spot: rgba(176, 137, 104, 0.08);
+  --papel: #1A1B1E;
+  --crema: #232529;
+  --arena: #2E3137;
+  --tinta: #F8F9FA;
+  --tinta-suave: #D4D7DD;
+  --acento: #E2E5EA;
+  --borde: #3A3E46;
+  --borde-fuerte: #565B66;
+  --boton-bg: #EAECEF;
+  --boton-tx: #1A1B1E;
+  --boton-hover: #FFFFFF;
+  --chip-bg: #383C44;
+  --chip-tx: #F8F9FA;
+  --error: #F3A299;
+  --spot: rgba(226, 229, 234, 0.08);
 }
 
 @theme {
@@ -46,7 +46,7 @@
   }
   ::selection {
     background-color: var(--acento);
-    color: var(--tinta);
+    color: var(--papel);
   }
   :focus-visible {
     outline: 2px solid var(--acento);
@@ -204,4 +204,59 @@
 
 @media (prefers-reduced-motion: reduce) {
   .patron-puntos { animation: none; }
+}
+
+/* Fondo con grises neutros y blanco suave */
+.reticula-cafe {
+  background-image:
+    linear-gradient(to right, rgba(226, 229, 234, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 229, 234, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 35% 30%, black 20%, transparent 80%);
+  animation: deriva-reticula 36s linear infinite;
+}
+
+.luz-cafe-a {
+  background: radial-gradient(
+    circle,
+    rgba(226, 229, 234, 0.14) 0%,
+    rgba(110, 118, 129, 0.08) 42%,
+    transparent 72%
+  );
+  animation: flota-cafe-a 20s ease-in-out infinite alternate;
+}
+
+.luz-cafe-b {
+  background: radial-gradient(
+    circle,
+    rgba(156, 163, 175, 0.12) 0%,
+    rgba(58, 62, 70, 0.09) 45%,
+    transparent 72%
+  );
+  animation: flota-cafe-b 26s ease-in-out infinite alternate;
+}
+
+@keyframes deriva-reticula {
+  from { background-position: 0 0; }
+  to { background-position: 48px 48px; }
+}
+
+@keyframes flota-cafe-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-48px, 32px, 0) scale(1.08); }
+  100% { transform: translate3d(28px, -24px, 0) scale(0.96); }
+}
+
+@keyframes flota-cafe-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(44px, -28px, 0) scale(1.06); }
+  100% { transform: translate3d(-32px, 24px, 0) scale(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reticula-cafe,
+  .luz-cafe-a,
+  .luz-cafe-b {
+    animation: none;
+  }
 }

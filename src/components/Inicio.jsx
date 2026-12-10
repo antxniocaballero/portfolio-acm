@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import LightTunnel from './LightTunnel.jsx'
 import { perfil, proyectos } from '../data.js'
 
 const entrada = (delay) => ({
@@ -15,44 +14,7 @@ const destacados = proyectos.slice(0, 3)
 
 export default function Inicio() {
   return (
-    <section className="relative isolate overflow-hidden bg-papel">
-      {/* Animación WebGL2 de fondo en tonos café cálidos */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <LightTunnel
-          cableColor="#8C6447"
-          pulseColor="#D4A373"
-          tunnelColor="#5C3D28"
-          tunnelOpacity={0.16}
-          speed={0.07}
-          flowDirection="inward"
-          pulseSpeed={1.3}
-          pulseLength={0.3}
-          pulseBlend={0.65}
-          pulseWidth={0.9}
-          pulseDensity={0.42}
-          cableCount={44}
-          thickness={0.32}
-          rimWidth={0.15}
-          waviness={0.35}
-          sway={0.4}
-          bend={0.45}
-          size={1.05}
-          centerX={0.18}
-          centerY={0.05}
-          glow={0.55}
-          fadeNear={0.65}
-          fadeFar={1.85}
-          brightness={0.42}
-          opacity={0.55}
-          grain
-          grainIntensity={0.03}
-          mouseInteraction
-          mouseStrength={0.08}
-          clickSurge
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-papel/80" />
-      </div>
-
+    <section className="relative isolate overflow-hidden">
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-14 md:px-10 md:py-20">
         {/* Bloque principal: presentación directa */}
         <motion.div {...entrada(0)} className="flex flex-col items-start border-b border-borde pb-14">

@@ -19,24 +19,8 @@ export default function Stack() {
       ? stackTecnologias
       : stackTecnologias.filter((t) => t.categoria === filtro)
 
-  const moverFoco = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
-    e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
-  }
-
   return (
-    <section onMouseMove={moverFoco} className="relative overflow-hidden bg-papel py-16 md:py-24">
-      <div aria-hidden className="patron-puntos pointer-events-none absolute inset-0" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(500px circle at var(--x, 50%) var(--y, 50%), var(--spot), transparent 70%)',
-        }}
-      />
-
+    <section className="relative overflow-hidden py-16 md:py-24">
       <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-10">
         <div className="cabecera-seccion flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
